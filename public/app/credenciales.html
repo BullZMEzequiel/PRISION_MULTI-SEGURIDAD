@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Credenciales – PRISIÓN Los Chachones</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/background.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-left">
+    <div class="nav-logo">PC</div>
+    <div class="nav-title">
+      <span class="nav-title-main">PRISIÓN ESTATAL NO NAME</span>
+      <span class="nav-title-sub">Gestión de Credenciales</span>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="home.html">Inicio</a>
+    <a href="usuarios.html">Usuarios</a>
+    <a href="credenciales.html" class="active">Credenciales</a>
+    <a href="rfid.html">RFID</a>
+    <a href="logs.html">Logs</a>
+    <a href="estadisticas.html">Estadísticas</a>
+    <button class="nav-logout" onclick="location.href='../login.html'">Salir</button>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <div class="box">
+    <h2>Crear / Asignar Credencial</h2>
+    <div id="formCredenciales"></div>
+  </div>
+
+  <div class="box">
+    <h2>Credenciales Registradas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th>Puerta</th>
+          <th>Activo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaCredenciales"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script type="module" src="../js/credenciales.js"></script>
+<script src="../js/background.js"></script>
+
+</body>
+</html>

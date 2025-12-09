@@ -1,0 +1,74 @@
+/* Fondo de pantalla estilo Netflix */
+.wanted-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.wanted-slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+}
+
+.wanted-slide.active {
+  opacity: 1;
+}
+
+/* capa oscura */
+.wanted-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+}
+
+/* Texto */
+.wanted-text {
+  position: fixed;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: white;
+}
+
+.wanted-text h1 {
+  font-size: 60px;
+  margin: 0;
+  font-weight: 900;
+  text-shadow: 0 3px 6px rgba(0,0,0,0.9);
+}
+
+.wanted-text p {
+  font-size: 22px;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+
+.btn-login-big {
+  padding: 14px 25px;
+  margin-top: 30px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  border: none;
+  transition: 0.2s;
+}
+
+.btn-login-big:hover {
+  background: #1d4ed8;
+  transform: scale(1.05);
+}

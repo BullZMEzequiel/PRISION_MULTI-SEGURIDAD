@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="panel">
+    <h1>Panel de ADMINISTRACIÓN</h1>
+    <p>Bienvenido: <span id="nombre"></span> (ADMIN)</p>
+
+    <button onclick="go('usuarios.html')">Gestionar usuarios</button>
+    <button onclick="go('credenciales.html')">Gestionar credenciales</button>
+    <button onclick="go('rfid.html')">Registrar RFID</button>
+    <button onclick="go('logs.html')">Ver historial</button>
+    <button onclick="go('estadisticas.html')">Ver estadísticas</button>
+    <button onclick="logout()">Salir</button>
+  </div>
+
+  <script type="module" src="home_admin.js"></script>
+</body>
+</html>

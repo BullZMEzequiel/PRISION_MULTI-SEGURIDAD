@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Panel de JEFE</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-left">
+    <div class="nav-logo">PC</div>
+    <div class="nav-title">
+      <span class="nav-title-main">PRISIÓN ESTATAL NO NAME</span>
+      <span class="nav-title-sub">Sistema de Multiseguridad y Control</span>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="home_jefe.html" class="active">Inicio</a>
+    <a href="rfid.html">RFID</a>
+    <a href="logs.html">Logs</a>
+    <a href="estadisticas.html">Estadísticas</a>
+    <button class="nav-logout" id="logoutBtn">Salir</button>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <div class="home-box">
+
+    <div class="logo-prision">
+      <div class="logo-circle">PC</div>
+      <div>
+        <h1 style="margin:0;">Panel de JEFE</h1>
+        <p style="margin:0;color:#9ca3af;font-size:13px;">Supervisión general del sistema.</p>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin:10px 0;color:#9ca3af;font-size:13px;">
+      Rol actual: JEFE
+    </p>
+
+    <div class="dashboard-grid">
+
+      <div class="card-metric">
+        <h3>Accesos (24h)</h3>
+        <div class="value" id="metricAcc24h">-</div>
+      </div>
+
+      <div class="card-metric">
+        <h3>Perm./Deneg.</h3>
+        <div class="value" id="metricPermDen">-</div>
+      </div>
+
+      <div class="card-metric">
+        <h3>Credenciales</h3>
+        <div class="value" id="metricCredActivas">-</div>
+      </div>
+
+      <div class="card-metric">
+        <h3>Usuarios</h3>
+        <div class="value" id="metricUsuarios">-</div>
+      </div>
+
+    </div>
+
+    <h3 class="section-title">Acciones rápidas</h3>
+
+    <div class="quick-actions">
+      <button onclick="go('rfid.html')">Registrar RFID</button>
+      <button onclick="go('logs.html')">Ver historial</button>
+      <button onclick="go('estadisticas.html')">Ver estadísticas</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module" src="../js/firebase.js"></script>
+<script type="module" src="../js/home_jefe.js"></script>
+
+<script>
+function go(url){
+    window.location.href = url;
+}
+document.getElementById("logoutBtn").onclick = ()=>{
+    sessionStorage.clear();
+    window.location.href="../login.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>PRISIÓN ESTATAL NO NAME – Sistema de Control</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ======================
+       LAYOUT GLOBAL
+       ====================== */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden; /* SIN SCROLL */
+      background: #020617; /* azul oscuro GOV */
+      font-family: system-ui, sans-serif;
+    }
+
+    /* Contenedor principal horizontal */
+    .landing-wrapper {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 60px;
+      box-sizing: border-box;
+    }
+
+    /* ======================
+       LADO IZQUIERDO
+       ====================== */
+    .left-content {
+      flex: 1;
+      color: #e2e8f0;
+    }
+
+    .landing-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: #f8fafc;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px rgba(37,99,235,0.4);
+    }
+
+    .landing-subtitle {
+      font-size: 18px;
+      color: #94a3b8;
+      margin-top: -8px;
+      margin-bottom: 40px;
+    }
+
+    /* Botón */
+    .landing-btn {
+      padding: 16px 32px;
+      font-size: 18px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+    }
+
+    .landing-btn:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+    }
+
+    /* ======================
+       LADO DERECHO (Carrusel)
+       ====================== */
+    .right-carousel {
+      width: 420px;
+      height: 420px;
+      border-radius: 14px;
+      border: 3px solid rgba(59,130,246,0.5);
+      box-shadow: 0 0 25px rgba(37,99,235,0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center top;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+    }
+
+    .carousel-text {
+      margin-top: 20px;
+      font-size: 20px;
+      text-align: center;
+      color: #e2e8f0;
+    }
+
+    .carousel-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .carousel-desc {
+      font-size: 15px;
+      color: #94a3b8;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="landing-wrapper">
+
+  <!-- =======================
+       IZQUIERDA
+       ======================= -->
+  <div class="left-content">
+
+    <div class="landing-title">PRISIÓN ESTATAL NO NAME</div>
+    <div class="landing-subtitle">Sistema Oficial de Control y Seguridad Penitenciaria</div>
+
+    <button class="landing-btn" onclick="location.href='login.html'">
+      Ingresar al Sistema
+    </button>
+
+  </div>
+
+  <!-- =======================
+       DERECHA: CARRUSEL
+       ======================= -->
+  <div>
+    <div class="right-carousel" id="carouselFrame"></div>
+
+    <div class="carousel-text">
+      <div class="carousel-title" id="carTitle">SE BUSCA</div>
+      <div class="carousel-desc" id="carDesc">Vigilancia prioritaria</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- =======================
+     SCRIPT DEL CARRUSEL
+     ======================= -->
+<script>
+  const personas = [
+    { src: "imagenes/oficial.jpg", titulo: "PRISIÓN ESTATAL NO NAME", desc: "Sistema de Control y Vigilancia" },
+    { src: "imagenes/alan.jpg", titulo: "SE BUSCA", desc: "Peligrosidad Nivel 5 – Fuga reciente" },
+    { src: "imagenes/adam.jpg", titulo: "SE BUSCA", desc: "Robo mayor – 43 donas" },
+    { src: "imagenes/gabriel.jpg", titulo: "SE BUSCA", desc: "Hurto institucional" },
+    { src: "imagenes/yhair.jpg", titulo: "SE BUSCA", desc: "Fuga con equipos electrónicos" }
+  ];
+
+  const frame = document.getElementById("carouselFrame");
+  const title = document.getElementById("carTitle");
+  const desc  = document.getElementById("carDesc");
+
+  personas.forEach((p, i) => {
+    const div = document.createElement("div");
+    div.className = "carousel-slide";
+    div.style.backgroundImage = `url('${p.src}')`;
+    if (i === 0) div.classList.add("active");
+    frame.appendChild(div);
+  });
+
+  const slides = [...document.querySelectorAll(".carousel-slide")];
+  let index = 0;
+
+  function next() {
+    slides[index].classList.remove("active");
+    index = (index + 1) % slides.length;
+    slides[index].classList.add("active");
+
+    title.textContent = personas[index].titulo;
+    desc.textContent  = personas[index].desc;
+  }
+
+  setInterval(next, 4000);
+</script>
+
+</body>
+</html>

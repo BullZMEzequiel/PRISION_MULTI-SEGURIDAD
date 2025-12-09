@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Panel de GUARDIA</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <div class="nav-left">
+    <div class="nav-logo">PC</div>
+    <div class="nav-title">
+      <span class="nav-title-main">PRISIÓN ESTATAL NO NAME</span>
+      <span class="nav-title-sub">Sistema de Multiseguridad y Control</span>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="home_guardia.html" class="active">Inicio</a>
+    <a href="logs.html">Historial</a>
+    <button class="nav-logout" id="logoutBtn">Salir</button>
+  </div>
+</div>
+
+<div class="page-content">
+
+  <div class="home-box">
+
+    <div class="logo-prision">
+      <div class="logo-circle">PC</div>
+      <div>
+        <h1 style="margin:0;">Panel de GUARDIA</h1>
+        <p style="margin:0;color:#9ca3af;font-size:13px;">Acceso operativo.</p>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin:10px 0;color:#9ca3af;font-size:13px;">
+      Rol actual: GUARDIA
+    </p>
+
+    <div class="dashboard-grid">
+
+      <div class="card-metric">
+        <h3>Accesos Hoy</h3>
+        <div class="value" id="metricHoy">-</div>
+      </div>
+
+      <div class="card-metric">
+        <h3>Perm./Deneg.</h3>
+        <div class="value" id="metricPermDen">-</div>
+      </div>
+
+    </div>
+
+    <div class="quick-actions">
+      <button onclick="go('logs.html')">Ver historial</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script type="module" src="../js/firebase.js"></script>
+<script type="module" src="../js/home_guardia.js"></script>
+
+<script>
+function go(url){
+    window.location.href = url;
+}
+document.getElementById("logoutBtn").onclick = ()=>{
+    sessionStorage.clear();
+    window.location.href="../login.html";
+}
+</script>
+
+</body>
+</html>
